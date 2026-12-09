@@ -1217,7 +1217,7 @@
           <div class="time-badge">16:15 - 17:20</div>
           <div class="timeline-content">
             <h4>Bloque 3: Proyectar - "La Comisión que soñamos" y hoja de ruta 2027 (65 min)</h4>
-            <p>Trabajo personal breve, ronda de lectura en círculo único y registro vivo en este sitio proyectado en sala para consensuar sueños, calendarizar los insumos 2027 y validar ideas para la Misa Inaugural del Encuentro 2027.</p>
+            <p>Trabajo personal breve, ronda de lectura en círculo único y registro vivo en este sitio proyectado en sala para consensuar sueños, calendarizar los insumos 2027 y validar criterios para las Eucaristías de Apertura y Cierre del X Encuentro Interamericano de Pastoral Educativa (CIEC, abril 2027).</p>
           </div>
         </div>
 
@@ -1526,35 +1526,40 @@
         </div>
       </div>
 
-      <!-- NUEVO BLOQUE LITÚRGICO: MISA INAUGURAL ENCUENTRO DE PASTORAL EDUCATIVA ABRIL 2027 -->
+      <!-- BLOQUE LITÚRGICO: X ENCUENTRO INTERAMERICANO DE PASTORAL EDUCATIVA - CIEC (9 Y 10 DE ABRIL 2027) -->
       <div class="misa-panel">
         <div class="section-header" style="border-bottom: none; padding-bottom: 0; margin-bottom: 1rem;">
-          <div>
-            <span class="section-tag">Signo Celebrativo y Comunión Nacional · Abril 2027</span>
-            <h2>Guion y Signos para la Misa Inaugural - Encuentro de Pastoral Educativa 2027</h2>
+          <div style="max-width: 720px;">
+            <span class="section-tag">Comunión Continental y Hospitalidad Eclesial · 9 y 10 de abril 2027</span>
+            <h2>Propuesta Litúrgica: X Encuentro Interamericano de Pastoral Educativa (CIEC)</h2>
             <p style="font-size: 0.9rem; color: #475569; margin-top: 0.25rem;">
-              Ideas prácticas base para validar y enriquecer en sala, proyectando el servicio de la Comisión en la apertura litúrgica del Encuentro Nacional de abril 2027:
+              Lema: <strong>"Custodiar la humanidad: Cuidar la vida, humanizar la tecnología y tejer caminos de paz"</strong>. Revisa y ajusta en sala los signos para las Eucaristías de Apertura (viernes 9) y Cierre (sábado 10 de abril, Octava de Pascua):
             </p>
           </div>
-          <button class="btn btn-outline btn-sm" onclick="resetMisaData()">Restaurar sugerencias base</button>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <a href="https://docs.google.com/document/d/1ms0vx-bwFmYJNG-CVrw-5USBxvlwpjltD-S1qLVTnH4/edit?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+              Abrir Borrador Litúrgico (Google Docs)
+            </a>
+            <button class="btn btn-outline btn-sm" onclick="resetMisaData()">Restaurar sugerencias base</button>
+          </div>
         </div>
 
         <div class="misa-box">
           <div class="misa-grid">
             <div class="form-group">
-              <label for="misa-monicion">1. Monición de Entrada y Sentido (Acogida de las diócesis):</label>
+              <label for="misa-monicion">1. Ritos Iniciales y Acogida de Delegaciones (Viernes 9 de abril):</label>
               <textarea id="misa-monicion" rows="4" oninput="saveMisa()"></textarea>
             </div>
             <div class="form-group">
-              <label for="misa-signos">2. Signos Procesionales / Palabra (Mapa, luz, semillas o ruta):</label>
+              <label for="misa-signos">2. Liturgia de la Palabra y Oración Universal (Idiomas y 3 ejes):</label>
               <textarea id="misa-signos" rows="4" oninput="saveMisa()"></textarea>
             </div>
             <div class="form-group">
-              <label for="misa-ofrendas">3. Presentación de Ofrendas (Frutos del caminar y comunidades):</label>
+              <label for="misa-ofrendas">3. Presentación de Dones y Despedida (Apertura - Viernes 9):</label>
               <textarea id="misa-ofrendas" rows="4" oninput="saveMisa()"></textarea>
             </div>
             <div class="form-group">
-              <label for="misa-envio">4. Oración de Envío, Cantos ("Sembradores de esperanza") y Equipo:</label>
+              <label for="misa-envio">4. Misa de Cierre y Envío Misionero (Sábado 10 de abril):</label>
               <textarea id="misa-envio" rows="4" oninput="saveMisa()"></textarea>
             </div>
           </div>
@@ -1640,7 +1645,7 @@
     const STORAGE_KEY_EVAL   = 'cech_ped_eval_2026_v7';
     const STORAGE_KEY_DREAMS = 'cech_ped_dreams_2026_v7';
     const STORAGE_KEY_MATRIX = 'cech_ped_matrix_2027_v7';
-    const STORAGE_KEY_MISA   = 'cech_ped_misa_2027_v7';
+    const STORAGE_KEY_MISA   = 'cech_ped_misa_ciec_2027_v8';
     const STORAGE_KEY_NOTES  = 'cech_ped_notes_2026_v7';
 
     let currentFilter = 'TODOS';
@@ -1661,12 +1666,12 @@
       }
     ];
 
-    /* Datos iniciales Misa Inaugural Abril 2027 */
+    /* Datos iniciales Propuesta Litúrgica X Encuentro Interamericano CIEC (9 y 10 abril 2027) */
     const defaultMisa = {
-      monicion: 'Acogida festiva desde las distintas diócesis y agrupaciones educativas del país: reconocer que caminamos juntos como red viva que escucha, anuncia y sirve bajo el lema "Sembradores de esperanza".',
-      signos: 'Procesión de entrada con delegados diocesanos portando el mapa de Chile, un cirio encendido y las fichas de la ruta permanente "Misión de Esperanza", simbolizando el vínculo entre fe, territorio y escuela.',
-      ofrendas: 'Junto al pan y el vino, presentar los frutos del trabajo pastoral de los colegios (proyectos solidarios, acompañamiento a familias y compromiso de los coordinadores pastorales).',
-      envio: 'Bendición de envío a los equipos diocesanos y escolares, entrega simbólica de orientaciones pastorales 2027 y canto final "Sembradores de esperanza". Responsables guion: [Por definir]'
+      monicion: 'Procesión de entrada con delegaciones de educadores de los países participantes de la CIEC portando la Cruz del Encuentro, la Biblia y recipientes con tierra de las naciones de América. Aspersión bautismal con agua bendita en el gozo de la II Semana de Pascua.',
+      signos: 'Entronización del Evangeliario con cirios portados por docentes de educación pública y privada. Lecturas propias del viernes de la II Semana de Pascua (Hch 5, 34-42; Sal 26; Jn 6, 1-15). Oración Universal por las delegaciones en lenguas originarias y principales idiomas del continente (Español, Portugués, Inglés y Francés) en torno a Vida, Tecnología y Paz.',
+      ofrendas: 'Junto al pan y el vino, representantes de instituciones de la CIEC presentan dispositivos tecnológicos (signo de humanizar el trabajo digital) y plantas nativas. Bendición final e invocación a Nuestra Señora del Carmen, Patrona de Chile, con canto mariano continental.',
+      envio: 'Sábado 10 de abril (Eucaristía de Cierre y Envío): Tras la comunión, entrega a cada delegación participante de la "Luz de la Esperanza" (cirio encendido en el Cirio Pascual) y la Carta Compromiso de la Educación Católica Interamericana, integrando a comunidades locales de Santiago. Responsables guion: [Por definir]'
     };
 
     const slidesData = [
@@ -1916,7 +1921,7 @@
     }
 
     function resetMisaData() {
-      if (confirm('¿Restaurar las sugerencias base para la Misa Inaugural de abril 2027?')) {
+      if (confirm('¿Restaurar las sugerencias base de la propuesta litúrgica CIEC (abril 2027)?')) {
         localStorage.setItem(STORAGE_KEY_MISA, JSON.stringify(defaultMisa));
         loadMisa();
       }
@@ -2232,11 +2237,12 @@
         lines.push('');
       });
 
-      lines.push('5. IDEAS PARA GUION DE MISA INAUGURAL - ENCUENTRO ABRIL 2027:');
-      lines.push('- Monición de entrada: ' + document.getElementById('misa-monicion').value.trim());
-      lines.push('- Signos procesionales: ' + document.getElementById('misa-signos').value.trim());
-      lines.push('- Ofrendas: ' + document.getElementById('misa-ofrendas').value.trim());
-      lines.push('- Envío y cantos: ' + document.getElementById('misa-envio').value.trim());
+      lines.push('5. PROPUESTA LITÚRGICA X ENCUENTRO INTERAMERICANO CIEC (9 Y 10 ABRIL 2027):');
+      lines.push('- Borrador de referencia: https://docs.google.com/document/d/1ms0vx-bwFmYJNG-CVrw-5USBxvlwpjltD-S1qLVTnH4/edit?usp=sharing');
+      lines.push('- Ritos iniciales y acogida delegaciones (9 abril): ' + document.getElementById('misa-monicion').value.trim());
+      lines.push('- Palabra y Oración Universal continental: ' + document.getElementById('misa-signos').value.trim());
+      lines.push('- Presentación de dones y despedida (9 abril): ' + document.getElementById('misa-ofrendas').value.trim());
+      lines.push('- Misa de Cierre y Envío Misionero (10 abril): ' + document.getElementById('misa-envio').value.trim());
       lines.push('');
 
       lines.push('6. MEMORIA VISUAL Y ÁLBUM DEL ENCUENTRO:');
